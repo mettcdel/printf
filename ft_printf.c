@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/09 22:24:59 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/09 22:28:10 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ int	ft_printf(const char *format, ...)
 			i++;
 			wrtd += option_handle(args, format[i]);
 		}
+		else
+			wrtd += printf("%c", format[i]);
 		i++;
 	}
 	return (wrtd);
