@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/09 22:37:09 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/11 05:35:33 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,12 +57,14 @@ int	ft_printf(const char *format, ...)
 {
 	int		i;
 	int		error_handle;
-	int wrtd;
+	int		wrtd;
 	va_list	args;
 
 	va_start(args, format);
 	i = 0;
 	wrtd = 0;
+	if (!format)
+		return (-1);
 	while (format[i])
 	{
 		if (is_arg(format[i], format[i + 1]))
