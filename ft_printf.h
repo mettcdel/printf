@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 18:18:45 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/13 00:56:37 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/13 01:02:31 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,6 @@ int	ft_putstr(char *str);
 int	ft_putptr(void *ptr);
 int	ft_putnbr(int num);
 int	ft_putunbr(unsigned int num);
+int	ft_puthex(unsigned int num, char format);
 
 #endif

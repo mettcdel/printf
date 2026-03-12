@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 05:36:29 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 21:14:28 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/13 01:04:37 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 int	ft_putchar(char c)
 {
-	int ret;
+	int	ret;
+
 	ret = write(1, &c, 1);
 	return (ret);
 }
