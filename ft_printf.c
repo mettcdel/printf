@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 18:25:29 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 18:26:37 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static int	option_handle(va_list args, char c)
 
 int	ft_printf(const char *format, ...)
 {
-	int			i;
+	size_t		i;
 	__ssize_t	error_handle;
 	__ssize_t	wrtd;
 	va_list		args;
