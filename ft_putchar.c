@@ -6,12 +6,15 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 05:36:29 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/11 05:38:41 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 18:08:38 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_putchar(char c)
+#include <unistd.h>
+
+ssize_t	ft_putchar(char c)
 {
-	write(1, &c, 1);
-	return (1);
+	ssize_t ret;
+	ret = write(1, &c, 1);
+	return (ret);
 }
