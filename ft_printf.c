@@ -6,12 +6,13 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 18:26:37 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 18:28:52 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <unistd.h>
 
 static int	is_option(char c)
 {
@@ -31,7 +32,7 @@ static int	is_arg(char c, char c2)
 
 static int	option_handle(va_list args, char c)
 {
-	__ssize_t	ret;
+	ssize_t	ret;
 
 	ret = 0;
 	if (c == 'c')
@@ -56,8 +57,8 @@ static int	option_handle(va_list args, char c)
 int	ft_printf(const char *format, ...)
 {
 	size_t		i;
-	__ssize_t	error_handle;
-	__ssize_t	wrtd;
+	ssize_t	error_handle;
+	ssize_t	wrtd;
 	va_list		args;
 
 	va_start(args, format);
