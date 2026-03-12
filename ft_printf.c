@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 23:36:32 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/13 00:40:27 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static int	option_handle(va_list args, char c)
 	else if (c == 'p')
 		return (control_p(args));
 	else if (c == 'd' || c == 'i')
-		ret = printf("%d", va_arg(args, int));
+		ret = ft_putnbr(va_arg(args, int));
 	else if (c == 'u')
 		ret = printf("%u", va_arg(args, unsigned int));
 	else if (c == 'x')
