@@ -6,29 +6,32 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 05:56:25 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 19:03:42 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 21:29:23 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "ft_printf.h"
 
 int	ft_putstr(char *str)
 {
-	ssize_t	ret;
-	size_t	i;
+	int	ret;
+	int	i;
 
 	i = 0;
 	ret = 0;
 	if (!str)
-		ret = write(1, "(null)", 6);
+		ret = (int)write(1, "(null)", 6);
 	if (ret < 0)
 		return (ret);
-	while (str[i])
+	if (str)
 	{
-		if ((ssize_t)i != ret)
-			return (-1);
-		ret += ft_putchar(str[i]);
-		i++;
+		while (str[i] && *str)
+		{
+			if (i != ret)
+				return (-1);
+			ret += ft_putchar(str[i]);
+			i++;
+		}
 	}
 	return (ret);
 }

@@ -6,13 +6,11 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 18:28:52 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 21:14:13 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdarg.h>
-#include <stdio.h>
-#include <unistd.h>
+#include "ft_printf.h"
 
 static int	is_option(char c)
 {
@@ -32,13 +30,13 @@ static int	is_arg(char c, char c2)
 
 static int	option_handle(va_list args, char c)
 {
-	ssize_t	ret;
+	int	ret;
 
 	ret = 0;
 	if (c == 'c')
-		ret = ft_putchar("%c", va_arg(args, int));
+		ret = ft_putchar(va_arg(args, int));
 	else if (c == 's')
-		ret = ft_putstr("%s", va_arg(args, char *));
+		ret = ft_putstr(va_arg(args, char *));
 	else if (c == 'p')
 		ret = printf("%p", va_arg(args, void *));
 	else if (c == 'd' || c == 'i')
@@ -81,9 +79,4 @@ int	ft_printf(const char *format, ...)
 		i++;
 	}
 	return (wrtd);
-}
-
-int	main(void)
-{
-	ft_printf("%s %d", "deneme", 42);
 }
