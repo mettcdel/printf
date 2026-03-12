@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 18:09:58 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 18:25:29 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,32 +31,32 @@ static int	is_arg(char c, char c2)
 
 static int	option_handle(va_list args, char c)
 {
-	__ssize_t	wrtd;
+	__ssize_t	ret;
 
-	wrtd = 0;
+	ret = 0;
 	if (c == 'c')
-		wrtd += ft_putchar("%c", va_arg(args, int));
+		ret = ft_putchar("%c", va_arg(args, int));
 	else if (c == 's')
-		wrtd += ft_putstr("%s", va_arg(args, char *));
+		ret = ft_putstr("%s", va_arg(args, char *));
 	else if (c == 'p')
-		wrtd += printf("%p", va_arg(args, void *));
+		ret = printf("%p", va_arg(args, void *));
 	else if (c == 'd' || c == 'i')
-		wrtd += printf("%d", va_arg(args, int));
+		ret = printf("%d", va_arg(args, int));
 	else if (c == 'u')
-		wrtd += printf("%u", va_arg(args, unsigned int));
+		ret = printf("%u", va_arg(args, unsigned int));
 	else if (c == 'x')
-		wrtd += printf("%x", va_arg(args, unsigned int));
+		ret = printf("%x", va_arg(args, unsigned int));
 	else if (c == 'X')
-		wrtd += printf("%X", va_arg(args, unsigned int));
+		ret = printf("%X", va_arg(args, unsigned int));
 	else if (c == '%')
-		wrtd += printf("%%", va_arg(args, int));
-	return (wrtd);
+		ret = printf("%%", va_arg(args, int));
+	return (ret);
 }
 
 int	ft_printf(const char *format, ...)
 {
 	int			i;
-	int			error_handle;
+	__ssize_t	error_handle;
 	__ssize_t	wrtd;
 	va_list		args;
 
