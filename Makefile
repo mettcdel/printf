@@ -6,7 +6,7 @@
 #    By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/12 18:16:18 by mcodel            #+#    #+#              #
-#    Updated: 2026/03/12 21:11:17 by mcodel           ###   ########.fr        #
+#    Updated: 2026/03/12 21:46:50 by mcodel           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CFLAGS = -Wall -Wextra -Werror
 AR = ar rcs
 RM = rm -f
 
-SRCS = ft_printf.c ft_putchar.c ft_putstr.c
+SRCS = ft_printf.c ft_putchar.c ft_putstr.c ft_putptr.c
 
 OBJS = $(SRCS:.c=.o)
 

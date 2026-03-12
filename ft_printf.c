@@ -6,7 +6,7 @@
 /*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/12 21:14:13 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/12 23:36:32 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,27 @@ static int	is_arg(char c, char c2)
 		return (0);
 }
 
+static int	control_p(va_list args)
+{
+	int		ret;
+	void	*ptr;
+
+	ret = 0;
+	ptr = va_arg(args, void *);
+	if (!ptr)
+	{
+		ret = ft_putstr("(nil)");
+		if (ret < 0)
+			return (-1);
+		return (ret);
+	}
+	ret = ft_putstr("0x");
+	if (ret < 0)
+		return (-1);
+	ret += ft_putptr(ptr);
+	return (ret);
+}
+
 static int	option_handle(va_list args, char c)
 {
 	int	ret;
@@ -38,7 +59,7 @@ static int	option_handle(va_list args, char c)
 	else if (c == 's')
 		ret = ft_putstr(va_arg(args, char *));
 	else if (c == 'p')
-		ret = printf("%p", va_arg(args, void *));
+		return (control_p(args));
 	else if (c == 'd' || c == 'i')
 		ret = printf("%d", va_arg(args, int));
 	else if (c == 'u')
@@ -54,10 +75,10 @@ static int	option_handle(va_list args, char c)
 
 int	ft_printf(const char *format, ...)
 {
-	size_t		i;
+	size_t	i;
 	ssize_t	error_handle;
 	ssize_t	wrtd;
-	va_list		args;
+	va_list	args;
 
 	va_start(args, format);
 	i = 0;
