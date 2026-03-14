@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: mcodel <mcodel@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 18:18:45 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/13 01:02:31 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/14 07:50:28 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define FT_PRINTF_H
 
 # include <stdarg.h>
-# include <stdio.h>
 # include <unistd.h>
 
 int	ft_printf(const char *format, ...);

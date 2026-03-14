@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mcodel <mcodel@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: mcodel <mcodel@student.42istanbul.com.tr>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 21:29:02 by mcodel            #+#    #+#             */
-/*   Updated: 2026/03/13 01:03:08 by mcodel           ###   ########.fr       */
+/*   Updated: 2026/03/14 07:50:08 by mcodel           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ static int	is_arg(char c, char c2)
 static int	control_p(va_list args)
 {
 	int		ret;
+	int		temp;
 	void	*ptr;
 
 	ret = 0;
@@ -45,7 +46,10 @@ static int	control_p(va_list args)
 	ret = ft_putstr("0x");
 	if (ret < 0)
 		return (-1);
-	ret += ft_putptr(ptr);
+	temp = ft_putptr(ptr);
+	if (temp < 0)
+		return (-1);
+	ret += temp;
 	return (ret);
 }
 
@@ -76,28 +80,27 @@ static int	option_handle(va_list args, char c)
 int	ft_printf(const char *format, ...)
 {
 	size_t	i;
-	ssize_t	error_handle;
-	ssize_t	wrtd;
+	int		error_handle;
+	int		wrtd;
 	va_list	args;
 
+	if (!format)
+		return (-1);
 	va_start(args, format);
 	i = 0;
 	wrtd = 0;
-	if (!format)
-		return (-1);
 	while (format[i])
 	{
+		if (format[i] == '%' && !is_option(format[i + 1]))
+			return (va_end(args), -1);
 		if (is_arg(format[i], format[i + 1]))
-		{
-			i++;
-			error_handle = option_handle(args, format[i]);
-			if (error_handle < 0)
-				return (-1);
-			wrtd += error_handle;
-		}
+			error_handle = option_handle(args, format[++i]);
 		else
-			wrtd += printf("%c", format[i]);
+			error_handle = ft_putchar(format[i]);
+		if (error_handle < 0)
+			return (va_end(args), -1);
+		wrtd += error_handle;
 		i++;
 	}
-	return (wrtd);
+	return (va_end(args), wrtd);
 }
